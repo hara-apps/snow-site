@@ -1,0 +1,91 @@
+---
+layout: null
+sitemap: false
+domain: snow.harma.cc
+routes:
+  - ""
+  - ru/
+  - ru/development/
+  - ru/teaser/
+  - en/
+  - en/development/
+  - en/teaser/
+---
+{% comment %}
+  The branch-based GitHub Pages build renders this file before deployment.
+  Jekyll has no assertion tag. Including a missing SEO_ERROR_* file on a
+  failed check intentionally stops the build. Never create those files.
+  Keep the inputs static, without front matter or Liquid.
+{% endcomment %}
+{% capture checks %}
+{% assign root = 'https://' | append: page.domain | append: '/' %}
+{% capture domain %}{% include_relative CNAME %}{% endcapture %}
+{% assign domain = domain | strip %}
+{% unless domain == page.domain %}{% include SEO_ERROR_DOMAIN %}{% endunless %}
+
+{% capture yandex %}{% include_relative yandex_cb6cb388bd40860d.html %}{% endcapture %}
+{% capture yandex_expected %}<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>Verification: cb6cb388bd40860d</body>
+</html>{% endcapture %}
+{% assign yandex = yandex | strip %}
+{% unless yandex == yandex_expected %}{% include SEO_ERROR_YANDEX %}{% endunless %}
+{% capture robots %}{% include_relative robots.txt %}{% endcapture %}
+{% capture robots_expected %}User-agent: *
+Allow: /
+
+Sitemap: https://snow.harma.cc/sitemap.xml{% endcapture %}
+{% assign robots = robots | strip %}
+{% unless robots == robots_expected %}{% include SEO_ERROR_ROBOTS %}{% endunless %}
+
+{% capture sitemap %}{% include_relative sitemap.xml %}{% endcapture %}
+{% capture expected %}<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for path in page.routes %}  <url><loc>{{ root }}{{ path }}</loc></url>
+{% endfor %}</urlset>{% endcapture %}
+{% assign sitemap = sitemap | strip %}
+{% unless sitemap == expected %}{% include SEO_ERROR_SITEMAP %}{% endunless %}
+
+{% for path in page.routes %}
+  {% assign file = path | append: 'index.html' %}
+  {% capture raw_page %}{% include_relative {{ file }} %}{% endcapture %}
+  {% unless raw_page contains '</head>' %}{% include SEO_ERROR_HEAD %}{% endunless %}
+  {% assign parts = raw_page | split: '</head>' | first | split: '<!--' %}
+  {% capture head %}{% for part in parts %}{% if forloop.first %}{{ part }}{% elsif part contains '-->' %}{{ part | split: '-->' | last }}{% else %}{% include SEO_ERROR_HEAD_COMMENT %}{% endif %}{% endfor %}{% endcapture %}
+  {% unless head contains '<head>' %}{% include SEO_ERROR_HEAD %}{% endunless %}
+  {% assign google_parts = raw_page | split: 'google-site-verification' | size %}
+  {% if path == '' %}
+    {% unless google_parts == 2 and head contains '<meta name="google-site-verification" content="tbSyysmKNvos8VnesoxKNJfagWvZWJYaq2ivAHQtznw" />' %}{% include SEO_ERROR_GOOGLE %}{% endunless %}
+  {% elsif google_parts != 1 %}{% include SEO_ERROR_GOOGLE_LOCATION %}{% endif %}
+  {% assign current = root | append: path %}
+  {% assign lang = path | split: '/' | first | default: 'ru' %}
+  {% assign suffix = path | remove_first: 'ru/' | remove_first: 'en/' %}
+  {% assign ru = root | append: 'ru/' | append: suffix %}
+  {% assign en = root | append: 'en/' | append: suffix %}
+  {% assign fallback = root %}
+  {% if suffix != '' %}{% assign fallback = en %}{% endif %}
+  {% capture required %}<html lang="{{ lang }}"|<title>|<meta name="description" content="|<meta name="robots" content="index,follow|<link rel="canonical" href="{{ current }}">|<link rel="alternate" hreflang="ru" href="{{ ru }}">|<link rel="alternate" hreflang="en" href="{{ en }}">|<link rel="alternate" hreflang="x-default" href="{{ fallback }}">|<meta property="og:url" content="{{ current }}">|<meta property="og:image" content="|<meta name="twitter:card" content="summary_large_image">|<script type="application/ld+json">{% endcapture %}
+  {% assign tags = required | split: '|' %}
+  {% for tag in tags %}
+    {% unless head contains tag %}{% include SEO_ERROR_HEAD_TAG %}{% endunless %}
+  {% endfor %}
+  {% assign title = head | split: '<title>' | last | split: '</title>' | first | strip %}
+  {% assign desc = head | split: '<meta name="description" content="' | last | split: '"' | first | strip %}
+  {% assign lower = head | downcase %}
+  {% if title == '' or desc == '' or lower contains 'noindex' or lower contains 'nofollow' or lower contains 'http-equiv="refresh"' %}{% include SEO_ERROR_INDEXING %}{% endif %}
+  {% assign canons = head | split: 'rel="canonical"' | size %}
+  {% assign descriptions = head | split: 'name="description"' | size %}
+  {% assign alternates = head | split: 'hreflang="' | size %}
+  {% unless canons == 2 and descriptions == 2 and alternates == 4 %}{% include SEO_ERROR_DUPLICATE %}{% endunless %}
+  {% assign ld = head | split: '<script type="application/ld+json">' | last | split: '</script>' | first | strip_newlines | remove: ' ' %}
+  {% unless ld contains '"@type":"VideoGame"' and ld contains '"@type":"WebPage"' and ld contains '"@type":"Person"' %}{% include SEO_ERROR_SCHEMA %}{% endunless %}
+  {% if suffix == 'development/' %}
+    {% unless ld contains '"@type":"BlogPosting"' %}{% include SEO_ERROR_DEVELOPMENT %}{% endunless %}
+  {% else %}
+    {% unless ld contains '"@type":"VideoObject"' %}{% include SEO_ERROR_VIDEO %}{% endunless %}
+  {% endif %}
+{% endfor %}
+{% endcapture %}
+SNOW SEO OK · {{ page.routes | size }} · {{ site.github.build_revision }}
