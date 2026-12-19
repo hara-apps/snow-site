@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-view="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101f2c">
+<title>Vibe Coding a Ski Trail in Three.js | HARMA SNOW</title>
+<meta name="description" content="Rencrypta on building snow that holds tracks, testing a spruce branch twice and matching light in Three.js and Blender Cycles with ChatGPT Astra 6.3 and Grob Code.">
+<meta name="author" content="Rencrypta">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<link rel="canonical" href="https://snow.harma.cc/en/development/">
+<link rel="alternate" hreflang="ru" href="https://snow.harma.cc/ru/development/">
+<link rel="alternate" hreflang="en" href="https://snow.harma.cc/en/development/">
+<link rel="alternate" hreflang="x-default" href="https://snow.harma.cc/en/development/">
+<meta property="og:url" content="https://snow.harma.cc/en/development/">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="HARMA SNOW">
+<meta property="og:title" content="Vibe Coding a Ski Trail in Three.js | HARMA SNOW">
+<meta property="og:description" content="Rencrypta on building snow that holds tracks, testing a spruce branch twice and matching light in Three.js and Blender Cycles with ChatGPT Astra 6.3 and Grob Code.">
+<meta property="og:image" content="https://snow.harma.cc/assets/spruce.jpg">
+<meta property="og:image:alt" content="A spruce bough heavy with snow over the riverbank in HARMA SNOW">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@rencrypta">
+<meta name="twitter:title" content="Vibe Coding a Ski Trail in Three.js | HARMA SNOW">
+<meta name="twitter:description" content="Rencrypta on building snow that holds tracks, testing a spruce branch twice and matching light in Three.js and Blender Cycles with ChatGPT Astra 6.3 and Grob Code.">
+<meta name="twitter:image" content="https://snow.harma.cc/assets/spruce.jpg">
+<meta name="twitter:image:alt" content="A spruce bough heavy with snow over the riverbank in HARMA SNOW">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/cormorant-garamond.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css?v=trail1">
+<link rel="stylesheet" href="/journal.css?v=trail1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://snow.harma.cc/#site",
+      "url": "https://snow.harma.cc/",
+      "name": "HARMA SNOW",
+      "alternateName": "Харма. Рождение Легенды",
+      "inLanguage": [
+        "ru",
+        "en"
+      ],
+      "author": {
+        "@id": "https://snow.harma.cc/#rencrypta"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://snow.harma.cc/#rencrypta",
+      "name": "Rencrypta",
+      "url": "https://x.com/rencrypta",
+      "sameAs": [
+        "https://x.com/rencrypta",
+        "https://www.instagram.com/rencrypta/",
+        "https://www.tiktok.com/@rencrypta"
+      ]
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://snow.harma.cc/#game",
+      "url": "https://snow.harma.cc/en/",
+      "name": "HARMA SNOW",
+      "alternateName": "HARMA. Birth of a Legend",
+      "description": "HARMA. Birth of a Legend is a winter survival game set in the Perm Taiga in 1965. You set out on skis across fresh snow. A gap in the spruces leads you down to the river. On the way back, you have your own tracks to follow.",
+      "image": "https://snow.harma.cc/assets/skiing-en.jpg",
+      "genre": "Survival",
+      "gamePlatform": "Web browser",
+      "author": {
+        "@id": "https://snow.harma.cc/#rencrypta"
+      },
+      "trailer": {
+        "@id": "https://snow.harma.cc/en/teaser/#video"
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://snow.harma.cc/en/development/#article",
+      "url": "https://snow.harma.cc/en/development/",
+      "headline": "How snow remembers a ski trail",
+      "description": "Rencrypta on building snow that holds tracks, testing a spruce branch twice and matching light in Three.js and Blender Cycles with ChatGPT Astra 6.3 and Grob Code.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "image": [
+        "https://snow.harma.cc/assets/spruce.jpg",
+        "https://snow.harma.cc/assets/sunset.jpg"
+      ],
+      "author": {
+        "@id": "https://snow.harma.cc/#rencrypta"
+      },
+      "about": {
+        "@id": "https://snow.harma.cc/#game"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://snow.harma.cc/en/development/#page"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://snow.harma.cc/en/development/#page",
+      "url": "https://snow.harma.cc/en/development/",
+      "name": "Vibe Coding a Ski Trail in Three.js | HARMA SNOW",
+      "description": "Rencrypta on building snow that holds tracks, testing a spruce branch twice and matching light in Three.js and Blender Cycles with ChatGPT Astra 6.3 and Grob Code.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://snow.harma.cc/#site"
+      },
+      "mainEntity": {
+        "@id": "https://snow.harma.cc/en/development/#article"
+      }
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="journal inner">
+<header class="mast">
+ <a href="/en/" class="brand" aria-label="HARMA SNOW · Back to the panorama"><img src="/assets/mark.svg" width="38" height="38" alt=""> SNOW</a>
+ <nav id="languages" aria-label="Language"><a data-lang="ru" href="/ru/development/" hreflang="ru" aria-label="Русский">RU</a><span aria-hidden="true">/</span><a data-lang="en" href="/en/development/" hreflang="en" aria-label="English" aria-current="page">EN</a></nav>
+</header>
+
+<main>
+ <article>
+  <div class="intro">
+   <div class="eyebrow">HARMA SNOW <b>✦</b> Development journal</div>
+   <h1>How snow remembers a ski trail</h1>
+   <p class="lead">I have a simple test for my winter game. Ski down to the river, turn around and find the spruce I brushed on the way out. Will the snow I knocked off its branches still be gone?</p>
+   <div class="byline"><a href="https://x.com/rencrypta" rel="author">Rencrypta</a> · <time datetime="2026-12-19">19 December 2026</time></div>
+  </div>
+<figure><img src="/assets/spruce.jpg" width="1280" height="720" loading="eager" decoding="async" alt="A spruce bough heavy with snow over the riverbank in HARMA SNOW"><figcaption>The first contact tests the fall of the snow. The second tests what’s left on the branch.</figcaption></figure>
+  <section class="prose">
+   <h2>It started with two patches of snow</h2>
+   <p>I took photos in daylight, looking for the difference between untouched snow and patches I’d disturbed myself. The disturbed snow was full of clumps, sharp edges and shadows. Spread those details across the forest and it looks like somebody has been there before you. I wanted the player to leave the first mark.</p>
+   <p>I picked a short stretch of forest for HARMA SNOW. At Siniy Yar, the river is 72 metres from the clearing. That gives me room to see the snow from different angles, brush past a spruce and follow my tracks home.</p>
+  </section>
+  <section class="prose">
+   <h2>Three kinds of snow in Three.js</h2>
+   <p>I use Three.js to render the forest in the browser. Untouched snow has a soft surface. The bottom of a ski track is compressed and crumbs gather at the edges. A pole makes a narrow hole. A fox leaves a much smaller print with a different outline.</p>
+   <p>The branch is trickier. The first time you touch it, it springs back and sheds its load. The second time it moves, the snow is gone. The next spruce should still have all its snow. A small detail became a test of how the game remembers the state of each tree.</p>
+  </section>
+  <section class="prose">
+   <h2>Vibe coding a spruce branch</h2>
+   <p>I use ChatGPT Astra 6.3 in Codex to work through the way the scene behaves and test changes in the game. I also use my own coding tool, Grob Code (Гроб Код). The most useful part of vibe coding for me is turning a feeling about a shot into an action I can repeat.</p>
+   <p>For the snow test I specify a route. Brush the bough 12 or 13 metres down the trail, ski to the river, turn and brush it again. If just as much snow falls the second time, there’s a bug. A single beautiful frame would never tell me that.</p>
+  </section>
+<figure><img src="/assets/sunset.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Sunset over the river and cliffs of the Perm Taiga in the teaser"><figcaption>At dusk the bend in the river is still visible as the distant trees fade into the haze.</figcaption></figure>
+  <section class="prose">
+   <h2>Matching light with Blender Cycles</h2>
+   <p>I use Blender Cycles for lighting references. To compare a render with the game I need to put the camera in the same spot and line up landmarks. Otherwise a change of angle can easily look like a change in light.</p>
+   <p>In daylight I look at the edge where fresh powder meets the compressed track. At dusk I watch the outlines of the spruces by the water. At night I check whether the beam of the lamp reveals the depth of the trail. That’s why I keep coming back to the same 72 metres.</p>
+  </section>
+ </article>
+</main>
+<footer class="end"><div class="next"><a class="read" href="/en/#game">The game<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg></a><a class="read" href="/en/teaser/">Watch teaser · 0:26<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M5 3h8v8"/></svg></a></div>
+ <a class="to-top" href="/en/">Back to the panorama ↑</a></footer>
+</body></html>
