@@ -87,3 +87,37 @@ html .journal p{font:400 clamp(1.02rem,1.3vw,1.14rem)/1.72 system-ui,sans-serif;
  .cinema h1{margin-bottom:10px;font-size:1.65rem}
  .cinema video{max-width:min(100%,126svh);margin:auto}
 }
+
+/* HARMA games */
+.games{display:flex;align-items:center;gap:clamp(14px,1.5vw,25px);flex:none}
+.games .brand{min-height:44px}
+.games .play-drift{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-width:48px;min-height:44px;color:var(--accent);line-height:1.15;text-decoration:none;text-shadow:0 1px 5px #061826b0;position:relative;padding-left:clamp(14px,1.5vw,25px)}
+.play-drift::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:1px;background:#ffefd65c}
+.play-label{display:block;color:var(--paper);font-size:.625rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.drift-name{display:flex;align-items:center;gap:5px;font-size:.92rem;letter-spacing:.23em}
+.drift-name svg{width:14px;height:14px;stroke-width:1.8}
+.games .play-drift:hover,.games .play-drift:focus-visible{color:var(--paper)}
+.games .play-drift:hover .play-label,.games .play-drift:focus-visible .play-label{color:var(--accent)}
+.game-desc{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+@media(max-width:800px){
+ .games{gap:10px}
+ .games .play-drift{padding-left:12px}
+ .games .brand{letter-spacing:.23em;gap:7px;font-size:.8rem}
+ .games .brand :is(img,svg){width:29px;height:36px}
+ .drift-name{font-size:.8rem;letter-spacing:.14em;gap:3px}
+ .drift-name svg{width:12px;height:12px}
+ .play-label{font-size:.56rem}
+}
+@media(max-width:339px),(max-width:636px) and (orientation:landscape){
+ .games{gap:6px}
+ .games .play-drift{padding-left:8px}
+ .games .brand,.inner .games .brand{font-size:.7rem;gap:5px;letter-spacing:.15em}
+ .drift-name{letter-spacing:.09em;font-size:.74rem;gap:2px}
+}
+@media(max-width:305px),(min-width:511px) and (max-width:556px) and (orientation:landscape){
+ #stage .games .brand,.inner .games .brand{font-size:0;gap:0}
+}
+@media(max-width:510px) and (orientation:landscape){
+ #stage header{flex-wrap:wrap}
+ #stage .creator{order:1;justify-content:center;width:100%}
+}
