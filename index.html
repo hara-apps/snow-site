@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" data-view="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101f2c">
+<title>Харма. Рождение Легенды</title>
+<meta name="description" content="Пермская тайга. 1965 год и 23 век… что их связывает? Смотрите тизер игры «Харма. Рождение Легенды».">
+<link rel="canonical" href="https://snow.harma.cc/">
+<meta property="og:url" content="https://snow.harma.cc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HARMA SNOW">
+<meta property="og:title" content="HARMA · Birth of a Legend">
+<meta property="og:description" content="The Perm Taiga. 1965 and the 23rd century… What connects them?">
+<meta property="og:image" content="https://snow.harma.cc/assets/cover.jpg">
+<meta property="og:image:alt" content="HARMA — Birth of a Legend. The Perm Taiga, 1965.">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+const requested=new URLSearchParams(location.search).get("lang")||location.hash.slice(1).toLowerCase();
+document.documentElement.lang=/^(en|ru)$/.test(requested)?requested:/^ru\b/i.test(navigator.language)?'ru':'en';
+</script>
+</head>
+<body>
+<main id="stage">
+  <div id="land" aria-hidden="true">
+    <picture class="exposure" id="day"><source media="(orientation:portrait)" srcset="assets/wide-v.webp"><img src="assets/wide.webp" alt="" fetchpriority="high"></picture>
+    <picture class="exposure" id="dusk"><source media="(orientation:portrait)" srcset="assets/gold-v.webp"><img src="assets/gold.webp" alt="" fetchpriority="low"></picture>
+    <picture class="exposure" id="night"><source media="(orientation:portrait)" srcset="assets/blue-v.webp"><img src="assets/blue.webp" alt="" fetchpriority="low"></picture>
+  </div>
+  <div id="shade"></div>
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <header class="layer">
+    <div class="brand">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 62" style="stroke:none" aria-hidden="true"><g transform="translate(5 2) scale(.235)"><path fill="#fff9ee" d="M0 235L93 15L187 235L141 222L83 77L27 222Z"/><path fill="#ffbf70" transform="translate(0 -58)" d="M84 174L73 203L80 200L65 224L78 219L54 249L81 238L82 264L86 264L87 238L114 249L90 219L103 224L88 200L95 203Z"/></g></svg>
+      SNOW
+    </div>
+    <nav id="languages" aria-label="Язык"><button data-lang="ru" aria-pressed="true" aria-label="Русский">RU</button><span aria-hidden="true">/</span><button data-lang="en" aria-pressed="false" aria-label="English">EN</button></nav>
+  </header>
+  <div class="brandMain layer">
+    <h1>
+      <span class="signature" lang="ru"><img width="1000" height="340" src="assets/HARMA-ru.svg" alt="Харма"><img class="caption" src="assets/sub-ru.svg" alt="Рождение Легенды"></span>
+      <span class="signature" lang="en"><img width="1000" height="340" src="assets/HARMA-en.svg" alt="Harma"><img class="caption" src="assets/sub-en.svg" alt="Birth of a Legend"></span>
+    </h1>
+  </div>
+  <div class="vista"></div>
+  <div class="story layer">
+    <div class="place"><span lang="ru">Пермская тайга</span><span lang="en">The Perm Taiga</span></div>
+    <p><span lang="ru">1965 год и 23 век… <span class="second">что их связывает?</span></span><span lang="en">1965 and the 23rd&nbsp;century… <span class="second">What connects them?</span></span></p>
+    <button id="watch" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4c0-1 .9-1.6 1.8-1.1l13 8a1.3 1.3 0 0 1 0 2.2l-13 8c-.9.5-1.8 0-1.8-1.1Z"/></svg>
+      <span lang="ru">Смотреть тизер</span><span lang="en">Watch teaser</span><span class="length">0:26</span>
+    </button>
+  </div>
+  <footer>
+    <div id="lights" class="layer" role="group" aria-label="Освещение">
+     <button data-time="day" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.65"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.2 2.2M18 18l2 2M4 20l2-2M18 6l2-2"/></svg><span lang="ru">День</span><span lang="en">Day</span></button>
+     <button data-time="dusk" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2"/></svg><span lang="ru">Закат</span><span lang="en">Sunset</span></button>
+     <button data-time="night" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 3a9 9 0 1 0 10 11A8 8 0 0 1 11 3ZM18 3v5m-2.5-2.5h5"/></svg><span lang="ru">Ночь</span><span lang="en">Night</span></button>
+    </div>
+    <div class="soon layer"><span lang="ru">Скоро</span><span lang="en">Coming soon</span></div>
+    <div class="tools">
+      <button id="snow" class="layer" aria-pressed="true" aria-label="Снегопад"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 2v24M10 5l4 4 4-4M10 23l4-4 4 4M3.6 8l20.8 12M4.6 13l5.5-1.3-1.65-5.3M23.4 15l-5.5 1.3 1.65 5.3M3.6 20 24.4 8M4.6 15l5.5 1.3-1.65 5.3M23.4 13l-5.5-1.3 1.65-5.3"/></svg></button>
+      <button id="clear" aria-label="Смотреть панораму" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg></button>
+    </div>
+  </footer>
+</main>
+<dialog id="film" aria-label="Тизер">
+  <video id="screen" controls playsinline preload="none"></video>
+  <button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <a id="download" href="#" hidden><span lang="ru">Открыть MP4</span><span lang="en">Open MP4</span></a>
+</dialog>
+<script src="interaction.js"></script>
+</body></html>
